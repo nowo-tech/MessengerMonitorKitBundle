@@ -152,7 +152,7 @@ final readonly class ToggleableMonitorStorage implements Storage
      */
     public function flow(string $correlationId): Flow
     {
-        return $this->inner->{'flow'}($correlationId);
+        return StorageApi::call($this->inner, 'flow', $correlationId);
     }
 
     /**

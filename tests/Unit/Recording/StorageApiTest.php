@@ -121,6 +121,7 @@ final class StorageApiTest extends TestCase
      */
     private function inputStamp(): StampInterface
     {
+        /** @var class-string<StampInterface> $class */
         $class = $this->stampClass();
         if (!class_exists($class)) {
             self::markTestSkipped('StoredInputStamp needs zenstruck/messenger-monitor-bundle 0.8.');
@@ -132,14 +133,8 @@ final class StorageApiTest extends TestCase
         return $stamp;
     }
 
-    /**
-     * @return class-string
-     */
     private function stampClass(): string
     {
-        /** @var class-string $class */
-        $class = StoredInput::STAMP;
-
-        return $class;
+        return StoredInput::STAMP;
     }
 }

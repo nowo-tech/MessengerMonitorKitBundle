@@ -99,7 +99,10 @@ final class StorageApi
         ];
     }
 
-    private static function call(Storage $storage, string $method, mixed ...$arguments): mixed
+    /**
+     * Calls a storage method by name (see the class comment: the method may not exist on the installed version).
+     */
+    public static function call(Storage $storage, string $method, mixed ...$arguments): mixed
     {
         return $storage->{$method}(...$arguments);
     }
