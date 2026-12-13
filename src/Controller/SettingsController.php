@@ -90,7 +90,7 @@ final class SettingsController extends AbstractMonitorController
                 $switches?->createView(),
                 $this->purgeForm()->createView(),
                 $current,
-                $this->storage->count(Specification::new()),
+                $this->recordedCount(),
                 $this->autoPurger->lastRunAt(),
             ),
         ], new Response(null, $switches instanceof FormInterface && $switches->isSubmitted() ? Response::HTTP_UNPROCESSABLE_ENTITY : Response::HTTP_OK));
@@ -128,5 +128,19 @@ final class SettingsController extends AbstractMonitorController
             'action' => $this->generateUrl(MessengerMonitorRoutes::PURGE),
             'method' => 'POST',
         ]);
+    }
+
+    /**
+     * Number of stored rows: count() on zenstruck/messenger-monitor-bundle 0.6/0.7, metrics() on 0.8.
+     */
+    private function recordedCount(): int
+    {
+        if (method_exists($this->storage, 'count')) {
+            return $this->storage->count(Specification::new());
+        }
+
+        $metrics = $this->storage->metrics(Specification::new()); // @phpstan-ignore method.notFound
+
+        return $metrics['success_count'] + $metrics['failure_count'];
     }
 }

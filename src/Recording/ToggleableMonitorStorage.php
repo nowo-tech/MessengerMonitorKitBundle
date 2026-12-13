@@ -8,12 +8,14 @@ use Nowo\MessengerMonitorKitBundle\Payload\Redactor;
 use Symfony\Component\Messenger\Envelope;
 use Throwable;
 use Zenstruck\Collection;
+use Zenstruck\Messenger\Monitor\History\Model\Flow;
 use Zenstruck\Messenger\Monitor\History\Model\ProcessedMessage;
 use Zenstruck\Messenger\Monitor\History\Model\Results;
 use Zenstruck\Messenger\Monitor\History\Specification;
 use Zenstruck\Messenger\Monitor\History\Storage;
 
 use function is_array;
+use function method_exists;
 
 /**
  * Decorates zenstruck's history storage (`zenstruck_messenger_monitor.history.storage`): skips writes while the
@@ -105,27 +107,69 @@ final readonly class ToggleableMonitorStorage implements Storage
     }
 
     /**
-     * Delegates.
+     * Delegates. zenstruck/messenger-monitor-bundle 0.8 replaced the three aggregate methods of its storage with
+     * metrics(); this decorator offers both shapes so that 0.6, 0.7 and 0.8 all work.
      */
     public function averageWaitTime(Specification $specification): ?int
     {
-        return $this->inner->averageWaitTime($specification);
+        if (method_exists($this->inner, 'averageWaitTime')) {
+            return $this->inner->averageWaitTime($specification);
+        }
+
+        return $this->inner->metrics($specification)['average_wait_time']; // @phpstan-ignore method.notFound
     }
 
     /**
-     * Delegates.
+     * Delegates (see averageWaitTime()).
      */
     public function averageHandlingTime(Specification $specification): ?int
     {
-        return $this->inner->averageHandlingTime($specification);
+        if (method_exists($this->inner, 'averageHandlingTime')) {
+            return $this->inner->averageHandlingTime($specification);
+        }
+
+        return $this->inner->metrics($specification)['average_handling_time']; // @phpstan-ignore method.notFound
     }
 
     /**
-     * Delegates.
+     * Delegates (see averageWaitTime()).
      */
     public function count(Specification $specification): int
     {
-        return $this->inner->count($specification);
+        if (method_exists($this->inner, 'count')) {
+            return $this->inner->count($specification);
+        }
+
+        $metrics = $this->inner->metrics($specification); // @phpstan-ignore method.notFound
+
+        return $metrics['success_count'] + $metrics['failure_count'];
+    }
+
+    /**
+     * Delegates (zenstruck 0.8 storage API).
+     *
+     * @return array{success_count: int, failure_count: int, average_wait_time: int, average_handling_time: int}
+     */
+    public function metrics(Specification $specification): array
+    {
+        if (method_exists($this->inner, 'metrics')) { // @phpstan-ignore function.alreadyNarrowedType
+            return $this->inner->metrics($specification);
+        }
+
+        return [
+            'success_count'         => $this->count($specification),
+            'failure_count'         => 0,
+            'average_wait_time'     => (int) $this->averageWaitTime($specification),
+            'average_handling_time' => (int) $this->averageHandlingTime($specification),
+        ];
+    }
+
+    /**
+     * Delegates (zenstruck 0.8 storage API).
+     */
+    public function flow(string $correlationId): Flow
+    {
+        return $this->inner->flow($correlationId); // @phpstan-ignore method.notFound
     }
 
     /**

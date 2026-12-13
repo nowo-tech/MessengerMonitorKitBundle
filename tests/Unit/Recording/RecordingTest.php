@@ -21,6 +21,7 @@ use Symfony\Component\Messenger\Envelope;
 use Throwable;
 use Zenstruck\Collection;
 use Zenstruck\Collection\ArrayCollection;
+use Zenstruck\Messenger\Monitor\History\Model\Flow;
 use Zenstruck\Messenger\Monitor\History\Model\ProcessedMessage;
 use Zenstruck\Messenger\Monitor\History\Model\Results;
 use Zenstruck\Messenger\Monitor\History\Specification;
@@ -154,6 +155,16 @@ final class RecordingTest extends TestCase
             public function delete(mixed $id): void
             {
                 $this->calls[] = 'delete';
+            }
+
+            public function flow(string $correlationId): Flow
+            {
+                return new Flow();
+            }
+
+            public function metrics(Specification $specification): array
+            {
+                return ['success_count' => 13, 'failure_count' => 0, 'average_wait_time' => 11, 'average_handling_time' => 12];
             }
 
             public function averageWaitTime(Specification $specification): int
