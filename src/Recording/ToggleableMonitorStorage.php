@@ -116,13 +116,13 @@ final readonly class ToggleableMonitorStorage implements Storage
             return $this->inner->averageWaitTime($specification);
         }
 
-        // @codeCoverageIgnoreStart (the other zenstruck API generation; only one of the two exists per installed version)
+        // @codeCoverageIgnoreStart
         return $this->inner->metrics($specification)['average_wait_time']; // @phpstan-ignore method.notFound
         // @codeCoverageIgnoreEnd
     }
 
     /**
-     * Delegates (see averageWaitTime()).
+     * Delegates (see averageWaitTime(); the code after codeCoverageIgnoreStart is the other zenstruck API generation, only one exists per installed version).
      */
     public function averageHandlingTime(Specification $specification): ?int
     {
@@ -130,13 +130,13 @@ final readonly class ToggleableMonitorStorage implements Storage
             return $this->inner->averageHandlingTime($specification);
         }
 
-        // @codeCoverageIgnoreStart (the other zenstruck API generation; only one of the two exists per installed version)
+        // @codeCoverageIgnoreStart
         return $this->inner->metrics($specification)['average_handling_time']; // @phpstan-ignore method.notFound
         // @codeCoverageIgnoreEnd
     }
 
     /**
-     * Delegates (see averageWaitTime()).
+     * Delegates (see averageWaitTime(); the code after codeCoverageIgnoreStart is the other zenstruck API generation, only one exists per installed version).
      */
     public function count(Specification $specification): int
     {
@@ -144,7 +144,7 @@ final readonly class ToggleableMonitorStorage implements Storage
             return $this->inner->count($specification);
         }
 
-        // @codeCoverageIgnoreStart (the other zenstruck API generation; only one of the two exists per installed version)
+        // @codeCoverageIgnoreStart
         $metrics = $this->inner->metrics($specification); // @phpstan-ignore method.notFound
 
         return $metrics['success_count'] + $metrics['failure_count'];
@@ -162,7 +162,7 @@ final readonly class ToggleableMonitorStorage implements Storage
             return $this->inner->metrics($specification);
         }
 
-        // @codeCoverageIgnoreStart (the other zenstruck API generation; only one of the two exists per installed version)
+        // @codeCoverageIgnoreStart
         return [
             'success_count'         => $this->count($specification),
             'failure_count'         => 0,
