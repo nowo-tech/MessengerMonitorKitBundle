@@ -174,6 +174,8 @@ final readonly class ToggleableMonitorStorage implements Storage
 
     /**
      * Delegates (zenstruck 0.8 storage API).
+     *
+     * @codeCoverageIgnore The Flow model only exists from zenstruck 0.8, so it cannot be exercised on 0.6/0.7.
      */
     public function flow(string $correlationId): Flow
     {

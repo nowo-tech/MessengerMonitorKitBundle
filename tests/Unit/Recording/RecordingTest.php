@@ -116,7 +116,6 @@ final class RecordingTest extends TestCase
         self::assertSame(12, $storage->averageHandlingTime($spec));
         self::assertSame(13, $storage->count($spec));
         self::assertSame(13, $storage->metrics($spec)['success_count']);
-        $storage->flow('abc');
         self::assertCount(0, $storage->perMessageTypeMetrics($spec));
         self::assertCount(0, $storage->availableMessageTypes($spec));
         self::assertSame(['delete'], $inner->calls);
