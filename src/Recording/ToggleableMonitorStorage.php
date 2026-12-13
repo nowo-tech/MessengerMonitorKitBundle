@@ -8,6 +8,7 @@ use Nowo\MessengerMonitorKitBundle\Payload\Redactor;
 use Symfony\Component\Messenger\Envelope;
 use Throwable;
 use Zenstruck\Collection;
+use Zenstruck\Messenger\Monitor\History\Model\Flow;
 use Zenstruck\Messenger\Monitor\History\Model\ProcessedMessage;
 use Zenstruck\Messenger\Monitor\History\Model\Results;
 use Zenstruck\Messenger\Monitor\History\Specification;
@@ -31,6 +32,7 @@ final readonly class ToggleableMonitorStorage implements Storage
      * @param list<string> $optionalClasses message classes / parents recorded only with the optional switch
      * @param bool $storeResults false = save no handler results
      * @param DbalHistoryWriter|null $writer DBAL writes (null: the decorated storage writes)
+     * @param bool|null $nativeMetrics forces the zenstruck 0.8 (true) or 0.6/0.7 (false) aggregate API; null detects it
      */
     public function __construct(
         private Storage $inner,
@@ -39,6 +41,7 @@ final readonly class ToggleableMonitorStorage implements Storage
         private array $optionalClasses = [],
         private bool $storeResults = true,
         private ?DbalHistoryWriter $writer = null,
+        private ?bool $nativeMetrics = null,
     ) {
     }
 
@@ -54,6 +57,9 @@ final readonly class ToggleableMonitorStorage implements Storage
         if (!$settings->recordOptional && $this->isOptional($envelope->getMessage())) {
             return;
         }
+
+        // Raw message payloads are never stored at rest (zenstruck 0.8 can keep them in `input`, opt-in).
+        $envelope = StoredInput::strip($envelope);
 
         if ($this->writer instanceof DbalHistoryWriter) {
             $this->writer->save($envelope, $this->minimise($results), $exception);
@@ -105,27 +111,48 @@ final readonly class ToggleableMonitorStorage implements Storage
     }
 
     /**
-     * Delegates.
+     * Average wait time of the matching messages. Works on zenstruck 0.6/0.7 (`averageWaitTime()`) and 0.8
+     * (`metrics()`); see {@see StorageApi}.
      */
     public function averageWaitTime(Specification $specification): ?int
     {
-        return $this->inner->averageWaitTime($specification);
+        return StorageApi::averageWaitTime($this->inner, $specification, $this->nativeMetrics);
     }
 
     /**
-     * Delegates.
+     * Average handling time of the matching messages, on both zenstruck API generations (see averageWaitTime()).
      */
     public function averageHandlingTime(Specification $specification): ?int
     {
-        return $this->inner->averageHandlingTime($specification);
+        return StorageApi::averageHandlingTime($this->inner, $specification, $this->nativeMetrics);
     }
 
     /**
-     * Delegates.
+     * Number of matching messages, on both zenstruck API generations: the stored row count on 0.6/0.7 and
+     * `success_count + failure_count` of `metrics()` on 0.8 (the same rows).
      */
     public function count(Specification $specification): int
     {
-        return $this->inner->count($specification);
+        return StorageApi::count($this->inner, $specification, $this->nativeMetrics);
+    }
+
+    /**
+     * The zenstruck 0.8 metrics. On 0.6/0.7 (no `metrics()` on the inner storage) it is assembled from the old
+     * aggregates: `failure_count` is then 0 (they never split failures out) and `success_count` is the whole count.
+     *
+     * @return array{success_count: int, failure_count: int, average_wait_time: int, average_handling_time: int}
+     */
+    public function metrics(Specification $specification): array
+    {
+        return StorageApi::metrics($this->inner, $specification, $this->nativeMetrics);
+    }
+
+    /**
+     * Delegates (zenstruck 0.8 storage API; the Flow model does not exist on 0.6/0.7).
+     */
+    public function flow(string $correlationId): Flow
+    {
+        return StorageApi::call($this->inner, 'flow', $correlationId);
     }
 
     /**

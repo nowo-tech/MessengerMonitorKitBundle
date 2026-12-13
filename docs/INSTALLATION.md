@@ -18,7 +18,7 @@
 - `symfony/messenger` with at least one transport; a **listable** failure transport (Doctrine or Redis) for the
   failed message pages and the retry actions.
 - Doctrine ORM (`doctrine/doctrine-bundle`, `doctrine/orm`) for the history (zenstruck ORM storage).
-- [zenstruck/messenger-monitor-bundle](https://github.com/zenstruck/messenger-monitor-bundle) `^0.6 || ^0.7` (installed as a
+- [zenstruck/messenger-monitor-bundle](https://github.com/zenstruck/messenger-monitor-bundle) `^0.6 || ^0.7 || ^0.8` (installed as a
   dependency), [UiKitBundle](https://github.com/nowo-tech/UiKitBundle) and
   [FormKitBundle](https://github.com/nowo-tech/FormKitBundle) (dependencies).
 - `symfony/security-bundle` for the admin UI (unless `security.allow_unauthenticated` in dev / demo only).
@@ -71,7 +71,7 @@ php bin/console doctrine:migrations:migrate
 
 Hosts that already have a zenstruck history entity keep it: set `zenstruck_messenger_monitor.storage.orm.entity_class`
 yourself and the kit uses that entity (the batched purge reads its table and columns from the Doctrine metadata). The
-table layout is zenstruck's. A table created under zenstruck 0.7 needs no migration, but on zenstruck 0.7 a table
+table layout is zenstruck's. zenstruck 0.8 adds the columns `message_id`, `correlation_id`, `causation_id` and `input` plus two indexes: generate and run the migration before deploying 0.8 (see [UPGRADING](UPGRADING.md#to-140)). A table created under zenstruck 0.7 needs no migration, but on zenstruck 0.7 a table
 created under 0.6 or earlier needs the `description` `VARCHAR(255)` → `TEXT` migration (generate it with
 `doctrine:migrations:diff`); see [UPGRADING](UPGRADING.md#to-120).
 

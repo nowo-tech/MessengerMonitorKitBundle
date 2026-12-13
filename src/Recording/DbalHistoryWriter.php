@@ -47,7 +47,7 @@ final readonly class DbalHistoryWriter
     {
         $manager  = $this->manager();
         $metadata = $manager->getClassMetadata($this->entityClass);
-        $entity   = new ($this->entityClass)($envelope, $results, $exception);
+        $entity   = new ($this->entityClass)(StoredInput::strip($envelope), $results, $exception);
 
         $row   = [];
         $types = [];

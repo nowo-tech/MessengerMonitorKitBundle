@@ -139,6 +139,11 @@ Fix details are listed under `Security` in the [CHANGELOG](CHANGELOG.md).
   on retention, and keep personal data and secrets out of exception messages and `__toString()`.
   With zenstruck 0.7 the `description` column is `TEXT`: descriptions are stored unbounded (0.6 capped them at 255
   characters), so a long `__toString()` keeps more data in the row; keep `__toString()` short and data-free.
+- zenstruck 0.8 can store the serialised message (the raw payload) in a new `input` column, opt-in through
+  `zenstruck_messenger_monitor.storage.store_input` or `EnableInputStoreStamp`. The kit never stores raw payloads at
+  rest: `ToggleableMonitorStorage::save()` and the DBAL writer remove the `StoredInputStamp` before writing, so `input`
+  stays `NULL` even with that option on (RGPD: data minimisation). Rows written directly by host code (bypassing the
+  decorated storage) are not covered.
 - Free-text redaction cannot recognise names or addresses without a key, full-width / non-ASCII digits, or numbers
   split by other characters; key redaction matches normalised names (case, `_`, `-`, `.` ignored; short keys such as
   `name`, `code`, `key`, `ip`, `pin` only as the whole name).

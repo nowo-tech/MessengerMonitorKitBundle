@@ -30,6 +30,11 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- Supports zenstruck/messenger-monitor-bundle 0.8. Hosts that move to it must run `doctrine:migrations:diff` / `migrate` before deploying (new columns and indexes); see [UPGRADING](UPGRADING.md#to-140).
+- The kit never stores raw message payloads: the stored-input stamp zenstruck 0.8 can add (`store_input`) is removed before every write.
+
 ## [1.3.1] - 2026-12-13
 
 ### Changed

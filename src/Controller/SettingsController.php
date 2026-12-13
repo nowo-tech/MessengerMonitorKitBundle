@@ -10,6 +10,7 @@ use Nowo\MessengerMonitorKitBundle\Form\PurgeType;
 use Nowo\MessengerMonitorKitBundle\History\AutoPurger;
 use Nowo\MessengerMonitorKitBundle\History\HistoryPurger;
 use Nowo\MessengerMonitorKitBundle\History\PurgePeriod;
+use Nowo\MessengerMonitorKitBundle\Recording\StorageApi;
 use Nowo\MessengerMonitorKitBundle\Routing\MessengerMonitorRoutes;
 use Nowo\MessengerMonitorKitBundle\Security\AccessGuard;
 use Nowo\MessengerMonitorKitBundle\Settings\MonitorSettings;
@@ -90,7 +91,7 @@ final class SettingsController extends AbstractMonitorController
                 $switches?->createView(),
                 $this->purgeForm()->createView(),
                 $current,
-                $this->storage->count(Specification::new()),
+                $this->recordedCount(),
                 $this->autoPurger->lastRunAt(),
             ),
         ], new Response(null, $switches instanceof FormInterface && $switches->isSubmitted() ? Response::HTTP_UNPROCESSABLE_ENTITY : Response::HTTP_OK));
@@ -128,5 +129,13 @@ final class SettingsController extends AbstractMonitorController
             'action' => $this->generateUrl(MessengerMonitorRoutes::PURGE),
             'method' => 'POST',
         ]);
+    }
+
+    /**
+     * Number of stored rows, on every supported zenstruck version (see {@see StorageApi}).
+     */
+    private function recordedCount(): int
+    {
+        return StorageApi::count($this->storage, Specification::new());
     }
 }
