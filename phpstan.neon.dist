@@ -9,21 +9,19 @@ parameters:
     excludePaths:
         - demo/*
         - vendor/*
-    reportUnmatchedIgnoredErrors: false
+    reportUnmatchedIgnoredErrors: true
     treatPhpDocTypesAsCertain: false
-    # zenstruck/messenger-monitor-bundle 0.6/0.7/0.8 differ in the Storage API; the dual-API code is analysed against
-    # whichever version is installed, so these only match on some versions (unmatched ignores are not reported).
+    # The Flow model exists from zenstruck/messenger-monitor-bundle 0.8 only. On 0.6/0.7 (the "zenstruck 0.6" CI job)
+    # the references to it are unknown classes; on 0.8 these entries match nothing, hence reportUnmatched: false.
     ignoreErrors:
         -
-            identifiers:
-                - method.notFound
-                - function.alreadyNarrowedType
-                - class.notFound
-                - missingType.iterableValue
-            paths:
-                - src/Recording/ToggleableMonitorStorage.php
-                - src/Controller/SettingsController.php
-                - tests/Unit/Recording/RecordingTest.php
+            message: '#^Method .*::flow\(\) has invalid return type Zenstruck\\Messenger\\Monitor\\History\\Model\\Flow\.$#'
+            identifier: class.notFound
+            reportUnmatched: false
+        -
+            message: '#^Instantiated class Zenstruck\\Messenger\\Monitor\\History\\Model\\Flow not found\.$#'
+            identifier: class.notFound
+            reportUnmatched: false
 
 includes:
   - vendor/nowo-tech/phpstan-frankenphp/ruleset-classic.neon

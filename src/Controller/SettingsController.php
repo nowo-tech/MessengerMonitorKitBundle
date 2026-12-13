@@ -10,6 +10,7 @@ use Nowo\MessengerMonitorKitBundle\Form\PurgeType;
 use Nowo\MessengerMonitorKitBundle\History\AutoPurger;
 use Nowo\MessengerMonitorKitBundle\History\HistoryPurger;
 use Nowo\MessengerMonitorKitBundle\History\PurgePeriod;
+use Nowo\MessengerMonitorKitBundle\Recording\StorageApi;
 use Nowo\MessengerMonitorKitBundle\Routing\MessengerMonitorRoutes;
 use Nowo\MessengerMonitorKitBundle\Security\AccessGuard;
 use Nowo\MessengerMonitorKitBundle\Settings\MonitorSettings;
@@ -131,18 +132,10 @@ final class SettingsController extends AbstractMonitorController
     }
 
     /**
-     * Number of stored rows: count() on zenstruck/messenger-monitor-bundle 0.6/0.7, metrics() on 0.8.
-     *
-     * @codeCoverageIgnore Which branch runs depends on the installed zenstruck version; the settings page test renders it either way.
+     * Number of stored rows, on every supported zenstruck version (see {@see StorageApi}).
      */
     private function recordedCount(): int
     {
-        if (method_exists($this->storage, 'count')) {
-            return $this->storage->count(Specification::new());
-        }
-
-        $metrics = $this->storage->metrics(Specification::new()); // @phpstan-ignore method.notFound
-
-        return $metrics['success_count'] + $metrics['failure_count'];
+        return StorageApi::count($this->storage, Specification::new());
     }
 }

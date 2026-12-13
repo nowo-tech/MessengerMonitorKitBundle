@@ -163,6 +163,9 @@ final class RecordingTest extends TestCase
                 return new Flow();
             }
 
+            /**
+             * @return array{success_count: int, failure_count: int, average_wait_time: int, average_handling_time: int}
+             */
             public function metrics(Specification $specification): array
             {
                 return ['success_count' => 13, 'failure_count' => 0, 'average_wait_time' => 11, 'average_handling_time' => 12];

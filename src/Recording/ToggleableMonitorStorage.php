@@ -15,7 +15,6 @@ use Zenstruck\Messenger\Monitor\History\Specification;
 use Zenstruck\Messenger\Monitor\History\Storage;
 
 use function is_array;
-use function method_exists;
 
 /**
  * Decorates zenstruck's history storage (`zenstruck_messenger_monitor.history.storage`): skips writes while the
@@ -33,6 +32,7 @@ final readonly class ToggleableMonitorStorage implements Storage
      * @param list<string> $optionalClasses message classes / parents recorded only with the optional switch
      * @param bool $storeResults false = save no handler results
      * @param DbalHistoryWriter|null $writer DBAL writes (null: the decorated storage writes)
+     * @param bool|null $nativeMetrics forces the zenstruck 0.8 (true) or 0.6/0.7 (false) aggregate API; null detects it
      */
     public function __construct(
         private Storage $inner,
@@ -41,6 +41,7 @@ final readonly class ToggleableMonitorStorage implements Storage
         private array $optionalClasses = [],
         private bool $storeResults = true,
         private ?DbalHistoryWriter $writer = null,
+        private ?bool $nativeMetrics = null,
     ) {
     }
 
@@ -56,6 +57,9 @@ final readonly class ToggleableMonitorStorage implements Storage
         if (!$settings->recordOptional && $this->isOptional($envelope->getMessage())) {
             return;
         }
+
+        // Raw message payloads are never stored at rest (zenstruck 0.8 can keep them in `input`, opt-in).
+        $envelope = StoredInput::strip($envelope);
 
         if ($this->writer instanceof DbalHistoryWriter) {
             $this->writer->save($envelope, $this->minimise($results), $exception);
@@ -107,79 +111,48 @@ final readonly class ToggleableMonitorStorage implements Storage
     }
 
     /**
-     * Delegates. zenstruck/messenger-monitor-bundle 0.8 replaced the three aggregate methods of its storage with
-     * metrics(); this decorator offers both shapes so that 0.6, 0.7 and 0.8 all work.
+     * Average wait time of the matching messages. Works on zenstruck 0.6/0.7 (`averageWaitTime()`) and 0.8
+     * (`metrics()`); see {@see StorageApi}.
      */
     public function averageWaitTime(Specification $specification): ?int
     {
-        if (method_exists($this->inner, 'averageWaitTime')) {
-            return $this->inner->averageWaitTime($specification);
-        }
-
-        // @codeCoverageIgnoreStart
-        return $this->inner->metrics($specification)['average_wait_time']; // @phpstan-ignore method.notFound
-        // @codeCoverageIgnoreEnd
+        return StorageApi::averageWaitTime($this->inner, $specification, $this->nativeMetrics);
     }
 
     /**
-     * Delegates (see averageWaitTime(); the code after codeCoverageIgnoreStart is the other zenstruck API generation, only one exists per installed version).
+     * Average handling time of the matching messages, on both zenstruck API generations (see averageWaitTime()).
      */
     public function averageHandlingTime(Specification $specification): ?int
     {
-        if (method_exists($this->inner, 'averageHandlingTime')) {
-            return $this->inner->averageHandlingTime($specification);
-        }
-
-        // @codeCoverageIgnoreStart
-        return $this->inner->metrics($specification)['average_handling_time']; // @phpstan-ignore method.notFound
-        // @codeCoverageIgnoreEnd
+        return StorageApi::averageHandlingTime($this->inner, $specification, $this->nativeMetrics);
     }
 
     /**
-     * Delegates (see averageWaitTime(); the code after codeCoverageIgnoreStart is the other zenstruck API generation, only one exists per installed version).
+     * Number of matching messages, on both zenstruck API generations: the stored row count on 0.6/0.7 and
+     * `success_count + failure_count` of `metrics()` on 0.8 (the same rows).
      */
     public function count(Specification $specification): int
     {
-        if (method_exists($this->inner, 'count')) {
-            return $this->inner->count($specification);
-        }
-
-        // @codeCoverageIgnoreStart
-        $metrics = $this->inner->metrics($specification); // @phpstan-ignore method.notFound
-
-        return $metrics['success_count'] + $metrics['failure_count'];
-        // @codeCoverageIgnoreEnd
+        return StorageApi::count($this->inner, $specification, $this->nativeMetrics);
     }
 
     /**
-     * Delegates (zenstruck 0.8 storage API).
+     * The zenstruck 0.8 metrics. On 0.6/0.7 (no `metrics()` on the inner storage) it is assembled from the old
+     * aggregates: `failure_count` is then 0 (they never split failures out) and `success_count` is the whole count.
      *
      * @return array{success_count: int, failure_count: int, average_wait_time: int, average_handling_time: int}
      */
     public function metrics(Specification $specification): array
     {
-        if (method_exists($this->inner, 'metrics')) { // @phpstan-ignore function.alreadyNarrowedType
-            return $this->inner->metrics($specification);
-        }
-
-        // @codeCoverageIgnoreStart
-        return [
-            'success_count'         => $this->count($specification),
-            'failure_count'         => 0,
-            'average_wait_time'     => (int) $this->averageWaitTime($specification),
-            'average_handling_time' => (int) $this->averageHandlingTime($specification),
-        ];
-        // @codeCoverageIgnoreEnd
+        return StorageApi::metrics($this->inner, $specification, $this->nativeMetrics);
     }
 
     /**
-     * Delegates (zenstruck 0.8 storage API).
-     *
-     * @codeCoverageIgnore The Flow model only exists from zenstruck 0.8, so it cannot be exercised on 0.6/0.7.
+     * Delegates (zenstruck 0.8 storage API; the Flow model does not exist on 0.6/0.7).
      */
     public function flow(string $correlationId): Flow
     {
-        return $this->inner->flow($correlationId); // @phpstan-ignore method.notFound
+        return $this->inner->{'flow'}($correlationId);
     }
 
     /**

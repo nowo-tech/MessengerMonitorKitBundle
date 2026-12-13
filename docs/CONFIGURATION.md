@@ -149,6 +149,13 @@ With `settings.store: instance_settings` the kit registers `MessengerMonitorSett
 `nowo_instance_settings.section`): fields `recording`, `record_optional`, `auto_purge` (bool), `retention` (choice) and
 `keep_failed` (bool), defaults from this configuration, labels in the `NowoMessengerMonitorKitBundle` domain.
 
+### Raw payloads (zenstruck 0.8 `store_input`)
+
+zenstruck/messenger-monitor-bundle 0.8 can keep the serialised message in the history `input` column
+(`zenstruck_messenger_monitor.storage.store_input: true` or an `EnableInputStoreStamp` on the message). The kit ignores
+that option for what it writes: the stored-input stamp is removed before every insert, so no raw payload is kept at
+rest. See [SECURITY](SECURITY.md#residual-risks-and-host-guidance).
+
 ## Retention and purge
 
 The purge deletes in **keyset batches** by primary key (`SELECT id … WHERE id > ? … LIMIT n`, then `DELETE … WHERE id

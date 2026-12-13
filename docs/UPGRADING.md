@@ -3,6 +3,7 @@
 ## Table of contents
 
 - [Unreleased](#unreleased)
+- [To 1.4.0](#to-140)
 - [To 1.3.1](#to-131)
 - [To 1.3.0](#to-130)
 - [To 1.2.0](#to-120)
@@ -15,6 +16,33 @@
   - [Breaking changes](#breaking-changes)
 
 ## Unreleased
+
+## To 1.4.0
+
+From **1.3.1**:
+
+```bash
+composer update nowo-tech/messenger-monitor-kit-bundle
+```
+
+The kit now supports `zenstruck/messenger-monitor-bundle` ^0.8 next to 0.6 and 0.7. **Hosts that stay on zenstruck
+0.6 or 0.7 change nothing.**
+
+Hosts that move to zenstruck **0.8** must migrate the history table **before deploying**: 0.8 adds the columns
+`message_id`, `correlation_id`, `causation_id` and `input` plus two indexes to `messenger_processed_messages`. Without
+the migration every recording INSERT fails in the worker (and the message handling with it, unless recording is off).
+
+```bash
+php bin/console doctrine:migrations:diff
+php bin/console doctrine:migrations:migrate
+```
+
+(with `doctrine.entity_manager` set, run them on that manager's connection, as described in
+[INSTALLATION](INSTALLATION.md)).
+
+The kit never stores raw message payloads: zenstruck 0.8 can keep the serialised message in the new `input` column
+(opt-in through `zenstruck_messenger_monitor.storage.store_input` or `EnableInputStoreStamp`), and the kit removes that
+data before every write, so `input` stays `NULL` whatever the zenstruck setting. See [SECURITY](SECURITY.md).
 
 ## To 1.3.1
 
