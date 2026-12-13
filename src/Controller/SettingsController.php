@@ -139,8 +139,10 @@ final class SettingsController extends AbstractMonitorController
             return $this->storage->count(Specification::new());
         }
 
+        // @codeCoverageIgnoreStart (zenstruck 0.8 API; the 0.6/0.7 API is used when count() exists)
         $metrics = $this->storage->metrics(Specification::new()); // @phpstan-ignore method.notFound
 
         return $metrics['success_count'] + $metrics['failure_count'];
+        // @codeCoverageIgnoreEnd
     }
 }

@@ -11,7 +11,19 @@ parameters:
         - vendor/*
     reportUnmatchedIgnoredErrors: false
     treatPhpDocTypesAsCertain: false
-    ignoreErrors: []
+    # zenstruck/messenger-monitor-bundle 0.6/0.7/0.8 differ in the Storage API; the dual-API code is analysed against
+    # whichever version is installed, so these only match on some versions (unmatched ignores are not reported).
+    ignoreErrors:
+        -
+            identifiers:
+                - method.notFound
+                - function.alreadyNarrowedType
+                - class.notFound
+                - missingType.iterableValue
+            paths:
+                - src/Recording/ToggleableMonitorStorage.php
+                - src/Controller/SettingsController.php
+                - tests/Unit/Recording/RecordingTest.php
 
 includes:
   - vendor/nowo-tech/phpstan-frankenphp/ruleset-classic.neon

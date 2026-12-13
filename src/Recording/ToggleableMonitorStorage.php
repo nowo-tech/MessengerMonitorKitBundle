@@ -116,7 +116,9 @@ final readonly class ToggleableMonitorStorage implements Storage
             return $this->inner->averageWaitTime($specification);
         }
 
+        // @codeCoverageIgnoreStart (the other zenstruck API generation; only one of the two exists per installed version)
         return $this->inner->metrics($specification)['average_wait_time']; // @phpstan-ignore method.notFound
+        // @codeCoverageIgnoreEnd
     }
 
     /**
@@ -128,7 +130,9 @@ final readonly class ToggleableMonitorStorage implements Storage
             return $this->inner->averageHandlingTime($specification);
         }
 
+        // @codeCoverageIgnoreStart (the other zenstruck API generation; only one of the two exists per installed version)
         return $this->inner->metrics($specification)['average_handling_time']; // @phpstan-ignore method.notFound
+        // @codeCoverageIgnoreEnd
     }
 
     /**
@@ -140,9 +144,11 @@ final readonly class ToggleableMonitorStorage implements Storage
             return $this->inner->count($specification);
         }
 
+        // @codeCoverageIgnoreStart (the other zenstruck API generation; only one of the two exists per installed version)
         $metrics = $this->inner->metrics($specification); // @phpstan-ignore method.notFound
 
         return $metrics['success_count'] + $metrics['failure_count'];
+        // @codeCoverageIgnoreEnd
     }
 
     /**
@@ -156,12 +162,14 @@ final readonly class ToggleableMonitorStorage implements Storage
             return $this->inner->metrics($specification);
         }
 
+        // @codeCoverageIgnoreStart (the other zenstruck API generation; only one of the two exists per installed version)
         return [
             'success_count'         => $this->count($specification),
             'failure_count'         => 0,
             'average_wait_time'     => (int) $this->averageWaitTime($specification),
             'average_handling_time' => (int) $this->averageHandlingTime($specification),
         ];
+        // @codeCoverageIgnoreEnd
     }
 
     /**
