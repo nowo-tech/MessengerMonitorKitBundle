@@ -60,7 +60,8 @@ final class StorageApi
 
     /**
      * Number of recorded messages matching the specification: `count()` on 0.6/0.7 (every stored row), the sum of
-     * `success_count` and `failure_count` on 0.8 (the same rows, split by outcome).
+     * `success_count` and `failure_count` on 0.8 (the same rows, split by outcome). On 0.8 it ignores the specification's status filter
+     * (success and failure are always both counted).
      */
     public static function count(Storage $storage, Specification $specification, ?bool $nativeMetrics = null): int
     {

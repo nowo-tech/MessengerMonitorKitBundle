@@ -30,7 +30,7 @@ The kit now supports `zenstruck/messenger-monitor-bundle` ^0.8 next to 0.6 and 0
 
 Hosts that move to zenstruck **0.8** must migrate the history table **before deploying**: 0.8 adds the columns
 `message_id`, `correlation_id`, `causation_id` and `input` plus two indexes to `messenger_processed_messages`. Without
-the migration every recording INSERT fails in the worker (and the message handling with it, unless recording is off).
+the migration every recording INSERT fails, zenstruck logs it and the history row is lost; message handling is not broken.
 
 ```bash
 php bin/console doctrine:migrations:diff
