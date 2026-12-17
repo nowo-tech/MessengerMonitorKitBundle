@@ -6,16 +6,17 @@ All notable changes to this project are documented here. The format follows
 ## Table of contents
 
 - [[Unreleased]](#unreleased)
+  - [Changed](#changed)
 - [[1.4.0] - 2026-12-13](#140---2026-12-13)
   - [Added](#added)
 - [[1.3.1] - 2026-12-13](#131---2026-12-13)
-  - [Changed](#changed)
+  - [Changed](#changed-1)
 - [[1.3.0] - 2026-11-19](#130---2026-11-19)
   - [Added](#added-1)
-  - [Changed](#changed-1)
+  - [Changed](#changed-2)
   - [Fixed](#fixed)
 - [[1.2.0] - 2026-11-17](#120---2026-11-17)
-  - [Changed](#changed-2)
+  - [Changed](#changed-3)
   - [Demo](#demo)
   - [Documentation](#documentation)
   - [Tests](#tests)
@@ -23,7 +24,7 @@ All notable changes to this project are documented here. The format follows
   - [Fixed](#fixed-1)
   - [Added](#added-2)
 - [[1.0.1] - 2026-11-01](#101---2026-11-01)
-  - [Changed](#changed-3)
+  - [Changed](#changed-4)
   - [Fixed](#fixed-2)
   - [Documentation](#documentation-1)
 - [[1.0.0] - 2026-11-01](#100---2026-11-01)
@@ -31,6 +32,14 @@ All notable changes to this project are documented here. The format follows
   - [Security](#security)
 
 ## [Unreleased]
+
+### Changed
+
+- PHPStan: `ignoreErrors` is empty again (REQ-CS-006). The two `class.notFound` entries for zenstruck's `Flow` model
+  (0.8 only) are gone: the zenstruck 0.6/0.7 CI jobs analyse with `phpstan.zenstruck-legacy.neon`, which declares
+  `Flow` through a PHPStan stub. No runtime change.
+- Spec Kit: the code inventory maps every `src/` file again (88/88), with FR-REC-005, FR-PII-004, FR-RET-004 and
+  FR-CONC-001 added to the baseline spec (REQ-SPECKIT-003).
 
 ## [1.4.0] - 2026-12-13
 

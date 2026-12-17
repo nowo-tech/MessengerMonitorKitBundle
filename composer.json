@@ -148,6 +148,7 @@
         "rector": "rector process",
         "rector-dry": "rector process --dry-run --no-progress-bar",
         "phpstan": "phpstan analyse --memory-limit=512M",
+        "phpstan-zenstruck-legacy": "phpstan analyse -c phpstan.zenstruck-legacy.neon --memory-limit=512M",
         "update": "composer update --no-interaction",
         "validate": "composer validate --strict",
         "qa": [
@@ -166,6 +167,7 @@
         "rector": "Apply Rector refactoring",
         "rector-dry": "Run Rector in dry-run mode",
         "phpstan": "Run PHPStan static analysis",
+        "phpstan-zenstruck-legacy": "Run PHPStan with zenstruck/messenger-monitor-bundle 0.6/0.7 installed (Flow model stub)",
         "update": "Update composer.lock (composer update)",
         "validate": "Validate composer.json (composer validate --strict)",
         "qa": "Run all quality assurance checks",

@@ -1,0 +1,15 @@
+# PHPStan for the zenstruck/messenger-monitor-bundle 0.6/0.7 CI jobs ("zenstruck 0.6" / "zenstruck 0.7").
+#
+# Those versions have no Flow model (added in 0.8, where Storage::flow() returns it): the stub file (scanned, not
+# analysed) declares the class so the decorator's flow() and the 0.8 test doubles type-check on every supported
+# generation. It is used only with 0.6/0.7 installed; the default run (phpstan.neon.dist, zenstruck 0.8 lock) reads
+# the real class.
+#
+# Run: composer phpstan-zenstruck-legacy
+includes:
+  - phpstan.neon.dist
+
+parameters:
+    # scanFiles (not stubFiles): the class must be discovered, stubs only refine classes that exist.
+    scanFiles:
+        - tests/PHPStan/ZenstruckLegacyFlow.stub

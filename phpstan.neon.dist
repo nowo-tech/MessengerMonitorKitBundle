@@ -11,17 +11,9 @@ parameters:
         - vendor/*
     reportUnmatchedIgnoredErrors: true
     treatPhpDocTypesAsCertain: false
-    # The Flow model exists from zenstruck/messenger-monitor-bundle 0.8 only. On 0.6/0.7 (the "zenstruck 0.6" CI job)
-    # the references to it are unknown classes; on 0.8 these entries match nothing, hence reportUnmatched: false.
-    ignoreErrors:
-        -
-            message: '#^Method .*::flow\(\) has invalid return type Zenstruck\\Messenger\\Monitor\\History\\Model\\Flow\.$#'
-            identifier: class.notFound
-            reportUnmatched: false
-        -
-            message: '#^Instantiated class Zenstruck\\Messenger\\Monitor\\History\\Model\\Flow not found\.$#'
-            identifier: class.notFound
-            reportUnmatched: false
+    # The Flow model exists from zenstruck/messenger-monitor-bundle 0.8 only: the 0.6/0.7 CI jobs analyse with
+    # phpstan.zenstruck-legacy.neon, which declares it through a stub (REQ-CS-006 rule 3), so no entry is ignored here.
+    ignoreErrors: []
 
 includes:
   - vendor/nowo-tech/phpstan-frankenphp/ruleset-classic.neon
