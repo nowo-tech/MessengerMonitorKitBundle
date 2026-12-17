@@ -1,0 +1,12 @@
+<?php
+
+namespace Zenstruck\Messenger\Monitor\History\Model;
+
+/**
+ * zenstruck/messenger-monitor-bundle 0.8's message flow model, declared for static analysis on 0.6/0.7 only
+ * (phpstan.zenstruck-legacy.neon). The bundle never builds one itself: ToggleableMonitorStorage::flow() returns the
+ * inner storage's.
+ */
+final class Flow
+{
+}

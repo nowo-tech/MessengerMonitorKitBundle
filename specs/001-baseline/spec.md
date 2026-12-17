@@ -93,6 +93,10 @@ An operator opens the dashboard and the history.
   dedicated manager only; `HistoryEntityManagerPass` fails the build for an undeclared manager name.
 - **FR-HIS-004** (1.1.0): with a dedicated manager, `OwnHistoryManagerSubscriber` resets it when closed and clears it
   at the end of each request, message and command (REQ-RUNTIME-002); the host managers are never reset nor cleared.
+- **FR-REC-005**: `StorageApi` reads the aggregates (`count`, average wait / handling time, `metrics()`) and
+  delegates `flow()` on every supported zenstruck generation (0.6/0.7 and 0.8).
+- **FR-PII-004**: `StoredInput` strips zenstruck 0.8's `StoredInputStamp` before a row is written, so the raw
+  serialised message is never stored.
 
 ### Runtime settings
 
@@ -119,6 +123,12 @@ An operator opens the dashboard and the history.
 - **FR-RET-002**: Retry all / remove all handle at most `retry.batch_limit` messages and report done / skipped counts.
 - **FR-RET-003**: With a lock factory, each action locks `transport + id` and looks the message up again inside the
   lock; duplicate-risk classes are flagged.
+- **FR-RET-004** (1.3.0): `RetryLockPass` always gives the retrier a lock factory: `retry.lock_factory`, else
+  framework.lock's `lock.factory`, else a bundle-owned factory on a local flock store (REQ-RUNTIME-003 rules 4 and 7).
+- **FR-CONC-001** (1.3.0): a lock conflict (deadlock, lock wait timeout, serialization failure, transaction-doctrine
+  conflict) on a bundle route answers the platform conflict response instead of a 500
+  (`MessengerMonitorConflictListener`, wired by `ConflictResponsePass`); a conflict after part of an action was
+  committed is wrapped in `PartialCommit` and reported as partial (REQ-RUNTIME-003 rule 6).
 
 ### Messenger integrations
 

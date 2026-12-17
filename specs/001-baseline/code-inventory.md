@@ -2,9 +2,9 @@
 
 **Baseline spec**: [`spec.md`](spec.md)  
 **Package**: `nowo-tech/messenger-monitor-kit-bundle`  
-**Last audited**: 2026-11-16
+**Last audited**: 2026-12-17 (1.4.x, branch `fix/req-audit-2026-12-17`)
 
-Scope: every file under `src/`. Audit command: `find src -type f | wc -l` → **82**.
+Scope: every file under `src/`. Audit command: `find src -type f | wc -l` → **88**.
 
 ## Bundle and dependency injection
 
@@ -19,6 +19,8 @@ Scope: every file under `src/`. Audit command: `find src -type f | wc -l` → **
 | `src/DependencyInjection/Compiler/MessengerIntegrationPass.php` | Bundle and dependency injection | FR-MSG-001, FR-MSG-002 |
 | `src/DependencyInjection/Compiler/TwigPathsPass.php` | Bundle and dependency injection | FR-UI-006 |
 | `src/DependencyInjection/Compiler/HistoryEntityManagerPass.php` | Bundle and dependency injection | FR-HIS-003 |
+| `src/DependencyInjection/Compiler/ConflictResponsePass.php` | Bundle and dependency injection | FR-CONC-001 |
+| `src/DependencyInjection/Compiler/RetryLockPass.php` | Bundle and dependency injection | FR-RET-004 |
 
 ## History storage and recording
 
@@ -30,6 +32,8 @@ Scope: every file under `src/`. Audit command: `find src -type f | wc -l` → **
 | `src/Recording/RecordingSwitch.php` | History storage and recording | FR-REC-003 |
 | `src/Recording/DbalHistoryWriter.php` | History storage and recording | FR-REC-004 |
 | `src/Recording/OwnHistoryManagerSubscriber.php` | History storage and recording | FR-HIS-004 |
+| `src/Recording/StorageApi.php` | History storage and recording | FR-REC-005 |
+| `src/Recording/StoredInput.php` | History storage and recording | FR-PII-004 |
 
 ## Runtime settings
 
@@ -100,6 +104,8 @@ Scope: every file under `src/`. Audit command: `find src -type f | wc -l` → **
 | `src/Security/AllowAllMessengerMonitorAccessChecker.php` | Security | FR-SEC-004 |
 | `src/Security/AccessGuard.php` | Security | FR-SEC-001, FR-SEC-002 |
 | `src/EventListener/MessengerMonitorAccessListener.php` | Security | FR-SEC-002 |
+| `src/EventListener/MessengerMonitorConflictListener.php` | Security | FR-CONC-001 |
+| `src/Concurrency/PartialCommit.php` | Security | FR-CONC-001 |
 
 ## Admin UI (HTTP)
 
@@ -157,19 +163,19 @@ Scope: every file under `src/`. Audit command: `find src -type f | wc -l` → **
 
 | Category | Files |
 | --- | --- |
-| Bundle and dependency injection | 9 |
-| History storage and recording | 6 |
+| Bundle and dependency injection | 11 |
+| History storage and recording | 8 |
 | Runtime settings | 7 |
 | Purge and retention | 6 |
 | Retry of failed messages | 4 |
 | Messenger integrations | 4 |
 | Queue depth | 4 |
 | Payloads and redaction | 5 |
-| Security | 5 |
+| Security | 7 |
 | Admin UI (HTTP) | 8 |
 | Forms | 3 |
 | UI view models and Twig | 13 |
 | Translations | 7 |
-| **Total production sources** | **82** |
+| **Total production sources** | **88** |
 
-Mapped 82 / 82 files under `src/` (100%). No generated or build output is shipped under `src/`.
+Mapped 88 / 88 files under `src/` (100%). No generated or build output is shipped under `src/`.

@@ -198,8 +198,9 @@ jobs:
           SYMFONY_DEPRECATIONS_HELPER: max[direct]=0
         run: composer test
 
+      # No Flow model before 0.8: the legacy config declares it through a stub (REQ-CS-006: ignoreErrors stays empty).
       - name: Run PHPStan
-        run: composer phpstan
+        run: composer phpstan-zenstruck-legacy
 
   # Middle zenstruck/messenger-monitor-bundle generation (0.7: old aggregates, no Flow, no input column).
   test-zenstruck-0-7:
@@ -234,8 +235,9 @@ jobs:
           SYMFONY_DEPRECATIONS_HELPER: max[direct]=0
         run: composer test
 
+      # No Flow model before 0.8: the legacy config declares it through a stub (REQ-CS-006: ignoreErrors stays empty).
       - name: Run PHPStan
-        run: composer phpstan
+        run: composer phpstan-zenstruck-legacy
 
   code-style:
     name: Code Style
