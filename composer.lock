@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "7c8b5648d4b073bec4f84185ee3cd1d7",
+    "content-hash": "774860a85ca272dd66d99692a424af6e",
     "packages": [
         {
             "name": "doctrine/collections",
@@ -6199,20 +6199,21 @@
         },
         {
             "name": "zenstruck/messenger-monitor-bundle",
-            "version": "v0.8.0",
+            "version": "v0.9.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/zenstruck/messenger-monitor-bundle.git",
-                "reference": "986703a37943e93cca10982680f42ab8ebea3686"
+                "reference": "241478d346b60a939b830475938e03b6f95ba894"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/zenstruck/messenger-monitor-bundle/zipball/986703a37943e93cca10982680f42ab8ebea3686",
-                "reference": "986703a37943e93cca10982680f42ab8ebea3686",
+                "url": "https://api.github.com/repos/zenstruck/messenger-monitor-bundle/zipball/241478d346b60a939b830475938e03b6f95ba894",
+                "reference": "241478d346b60a939b830475938e03b6f95ba894",
                 "shasum": ""
             },
             "require": {
                 "php": ">=8.1",
+                "symfony/asset": "^6.4|^7.0|^8.0",
                 "symfony/framework-bundle": "^6.4.1|^7.0|^8.0",
                 "symfony/messenger": "^6.4|^7.0|^8.0",
                 "symfony/property-access": "^6.4|^7.0|^8.0",
@@ -6269,7 +6270,7 @@
             "homepage": "https://github.com/zenstruck/messenger-monitor-bundle",
             "support": {
                 "issues": "https://github.com/zenstruck/messenger-monitor-bundle/issues",
-                "source": "https://github.com/zenstruck/messenger-monitor-bundle/tree/v0.8.0"
+                "source": "https://github.com/zenstruck/messenger-monitor-bundle/tree/v0.9.0"
             },
             "funding": [
                 {
@@ -6281,7 +6282,7 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-11-13T22:10:47+00:00"
+            "time": "2026-12-15T15:28:36+00:00"
         }
     ],
     "packages-dev": [
