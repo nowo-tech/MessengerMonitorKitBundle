@@ -1065,11 +1065,11 @@
         },
         {
             "name": "nowo-tech/messenger-monitor-kit-bundle",
-            "version": "dev-chore/deps-symfony-sec-2026-12-16",
+            "version": "dev-main",
             "dist": {
                 "type": "path",
                 "url": "/var/messenger-monitor-kit-bundle",
-                "reference": "90ce1ae0c0868b4a453571c934c6413a9199a4fd"
+                "reference": "7db3c4ed737f2a6bbc383b2a7ded2c929cb7a447"
             },
             "require": {
                 "doctrine/dbal": "^3.8 || ^4.0",
@@ -1105,7 +1105,7 @@
                 "twig/extra-bundle": "^3.12",
                 "twig/string-extra": "^3.12",
                 "twig/twig": "^3.12",
-                "zenstruck/messenger-monitor-bundle": "^0.6 || ^0.7 || ^0.8"
+                "zenstruck/messenger-monitor-bundle": "^0.6 || ^0.7 || ^0.8 || ^0.9"
             },
             "require-dev": {
                 "friendsofphp/php-cs-fixer": "^3.0",
@@ -1188,6 +1188,9 @@
                 ],
                 "phpstan": [
                     "phpstan analyse --memory-limit=512M"
+                ],
+                "phpstan-zenstruck-legacy": [
+                    "phpstan analyse -c phpstan.zenstruck-legacy.neon --memory-limit=512M"
                 ],
                 "update": [
                     "composer update --no-interaction"
@@ -6657,16 +6660,16 @@
         },
         {
             "name": "twig/twig",
-            "version": "v3.31.1",
+            "version": "v3.32.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/twigphp/Twig.git",
-                "reference": "6f6ec372231b53d1d564567a78beb8844cafa132"
+                "reference": "8e37d923b298a6a82023b741ec49db46bf443689"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/twigphp/Twig/zipball/6f6ec372231b53d1d564567a78beb8844cafa132",
-                "reference": "6f6ec372231b53d1d564567a78beb8844cafa132",
+                "url": "https://api.github.com/repos/twigphp/Twig/zipball/8e37d923b298a6a82023b741ec49db46bf443689",
+                "reference": "8e37d923b298a6a82023b741ec49db46bf443689",
                 "shasum": ""
             },
             "require": {
@@ -6721,7 +6724,7 @@
             ],
             "support": {
                 "issues": "https://github.com/twigphp/Twig/issues",
-                "source": "https://github.com/twigphp/Twig/tree/v3.31.1"
+                "source": "https://github.com/twigphp/Twig/tree/v3.32.1"
             },
             "funding": [
                 {
@@ -6733,8 +6736,8 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-11-24T12:48:40+00:00",
-            "published-time": "2026-11-24T12:48:53+00:00"
+            "time": "2026-12-21T07:59:46+00:00",
+            "published-time": "2026-12-21T08:00:16+00:00"
         },
         {
             "name": "zenstruck/bytes",
