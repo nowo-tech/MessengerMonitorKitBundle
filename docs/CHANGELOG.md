@@ -34,6 +34,10 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- Allow `zenstruck/messenger-monitor-bundle` ^0.9, next to ^0.6, ^0.7 and ^0.8. No code change.
+
 ## [1.4.1] - 2026-12-17
 
 ### Changed
