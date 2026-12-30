@@ -10,6 +10,7 @@ out-of-range numbers fail the container build with the offending path.
 - [Recording switches](#recording-switches)
   - [Settings stores](#settings-stores)
   - [InstanceSettings section](#instancesettings-section)
+  - [Raw payloads (zenstruck 0.8 `store_input`)](#raw-payloads-zenstruck-08-store_input)
 - [Retention and purge](#retention-and-purge)
 - [Retry](#retry)
 - [Queue depth and HealthKit](#queue-depth-and-healthkit)
