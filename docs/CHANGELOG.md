@@ -6,18 +6,20 @@ All notable changes to this project are documented here. The format follows
 ## Table of contents
 
 - [[Unreleased]](#unreleased)
-- [[1.4.1] - 2026-12-17](#141---2026-12-17)
+- [[1.4.2] - 2026-12-30](#142---2026-12-30)
   - [Changed](#changed)
+- [[1.4.1] - 2026-12-17](#141---2026-12-17)
+  - [Changed](#changed-1)
 - [[1.4.0] - 2026-12-13](#140---2026-12-13)
   - [Added](#added)
 - [[1.3.1] - 2026-12-13](#131---2026-12-13)
-  - [Changed](#changed-1)
+  - [Changed](#changed-2)
 - [[1.3.0] - 2026-11-19](#130---2026-11-19)
   - [Added](#added-1)
-  - [Changed](#changed-2)
+  - [Changed](#changed-3)
   - [Fixed](#fixed)
 - [[1.2.0] - 2026-11-17](#120---2026-11-17)
-  - [Changed](#changed-3)
+  - [Changed](#changed-4)
   - [Demo](#demo)
   - [Documentation](#documentation)
   - [Tests](#tests)
@@ -25,7 +27,7 @@ All notable changes to this project are documented here. The format follows
   - [Fixed](#fixed-1)
   - [Added](#added-2)
 - [[1.0.1] - 2026-11-01](#101---2026-11-01)
-  - [Changed](#changed-4)
+  - [Changed](#changed-5)
   - [Fixed](#fixed-2)
   - [Documentation](#documentation-1)
 - [[1.0.0] - 2026-11-01](#100---2026-11-01)
@@ -33,6 +35,8 @@ All notable changes to this project are documented here. The format follows
   - [Security](#security)
 
 ## [Unreleased]
+
+## [1.4.2] - 2026-12-30
 
 ### Changed
 
