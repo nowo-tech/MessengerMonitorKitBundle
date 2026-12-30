@@ -3,7 +3,7 @@
 **Feature Branch**: `001-baseline`
 **Created**: 2026-11-01
 **Status**: Baseline (1.0.0 candidate)
-**Input**: Extraction of the Symfony Beacon messenger monitor (kit #15 + KIT-55), generalised on top of
+**Input**: Extraction of the host application messenger monitor (kit #15 + KIT-55), generalised on top of
 `zenstruck/messenger-monitor-bundle` ^0.6.
 
 Related: [`docs/SPEC-DRIVEN-DEVELOPMENT.md`](../../docs/SPEC-DRIVEN-DEVELOPMENT.md),
@@ -185,7 +185,7 @@ An operator opens the dashboard and the history.
 - **SC-002**: PHPStan level 8 with FrankenPHP rulesets, Rector dry-run, PHP-CS-Fixer and Igor are clean.
 - **SC-003**: The UiKit page contract test passes for every page and fixture; no fixture personal data reaches the HTML.
 - **SC-004**: The demo e2e suite passes (dashboard, history filter, redacted payload, retry, settings).
-- **SC-005**: The code inventory maps **82/82** files under `src/`.
+- **SC-005**: The code inventory maps **88/88** files under `src/`.
 
 ## Non-goals
 
